@@ -1,0 +1,16 @@
+name: Deploy new code
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run git pull on server
+        run: |
+          sshpass -p "${{ secrets.SSH }}" ssh -o StrictHostKeyChecking=no -p 65002 u881591120@194.164.74.132 "cd /home/u881591120/domains/diriseapp.com/public_html && git pull"

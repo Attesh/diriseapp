@@ -1,0 +1,60 @@
+<?php
+namespace App\Http\Controllers\Api;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Country;
+use App\Models\State;
+use App\Models\City;
+use App\Http\Traits\CurrencyTrait;
+use Validator;
+use Auth;
+
+class CountryStateCityApiController extends Controller
+{
+    use CurrencyTrait;
+
+    public function allCountries()
+    {
+        $Country = Country::orderBy('id', 'asc')->get();
+        if(count($Country) > 0){
+            return response()->json(['status' => true, 'message' => "success", 'country' => $Country], 200);        
+        }else{
+            return response()->json(['status' => false, 'message' => "data not found", 'country' => []], 200); 
+        }
+
+    }
+
+    public function allStates(Request $request)
+    {
+        $States = State::where('country_id',$request->country_id)->get();
+        if(count($States) > 0){
+            return response()->json(['status' => true, 'message' => "success", 'state' => $States], 200);        
+        }
+        else{
+            return response()->json(['status' => false, 'message' => "data not found", 'state' => []], 200); 
+        }
+    }
+
+    public function allCities(Request $request)
+    {
+        // $City = City::where('state_id', $request->state_id)->get();
+        $City = City::where('state_id', $request->state_id)->select(['city_id', 'city_name', 'arab_city_name','state_id'])->get();
+        if(count($City) > 0){
+            return response()->json(['status' => true, 'message' => "success", 'city' => $City], 200);        
+        }
+        else{
+            return response()->json(['status' => false, 'message' => "data not found", 'city' => []], 200); 
+        }
+
+    }
+
+
+
+
+
+
+
+}
+
+
+
